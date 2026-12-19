@@ -18,5 +18,12 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Data loading on mount (`useEffect(() => { void load() }, [load])`) and resetting UI state on
+      // route changes are deliberate here; keep these visible as warnings instead of hard errors.
+      'react-hooks/set-state-in-effect': 'warn',
+      // Shared modules export small helpers (icons, colours) next to components; only affects HMR.
+      'react-refresh/only-export-components': 'warn',
+    },
   },
 ])
